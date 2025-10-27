@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Error - Credit Risk Prediction</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>❌ Terjadi Kesalahan</h1>
+        </div>
+
+        <div class="error-container">
+            <div class="error-card">
+                <div class="error-icon">
+                    ⚠️
+                </div>
+                
+                <div class="error-message">
+                    <h2>Oops! Ada yang salah</h2>
+                    <p class="error-detail">{{ error }}</p>
+                </div>
+
+                <div class="action-buttons">
+                    <a href="/" class="btn-primary">
+                        ← Kembali ke Form
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>Jika masalah berlanjut, silakan hubungi administrator</p>
+        </div>
+    </div>
+</body>
+</html>

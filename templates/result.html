@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prediction Result - Credit Risk</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📊 Hasil Prediksi</h1>
+        </div>
+
+        <div class="result-container">
+            <div class="result-card {{ risk_category.lower() }}">
+                <div class="result-icon">
+                    {% if risk_category == "Low" %}
+                        ✅
+                    {% elif risk_category == "Medium" %}
+                        ⚠️
+                    {% else %}
+                        🚨
+                    {% endif %}
+                </div>
+                
+                <div class="result-header">
+                    <h2>Kategori Risiko: {{ risk_category }}</h2>
+                </div>
+
+                <div class="result-metrics">
+                    <div class="metric">
+                        <div class="metric-label">Probability of Default</div>
+                        <div class="metric-value">{{ probability }}%</div>
+                    </div>
+                    
+                    <div class="metric">
+                        <div class="metric-label">Risk Score</div>
+                        <div class="metric-value">{{ "%.4f"|format(risk_score) }}</div>
+                    </div>
+                </div>
+
+                <div class="risk-explanation">
+                    {% if risk_category == "Low" %}
+                        <p class="risk-text low-risk">
+                            ✅ Nasabah memiliki risiko rendah untuk mengalami default. 
+                            Pinjaman dapat dipertimbangkan dengan confidence tinggi.
+                        </p>
+                    {% elif risk_category == "Medium" %}
+                        <p class="risk-text medium-risk">
+                            ⚠️ Nasabah memiliki risiko sedang. Disarankan untuk melakukan 
+                            evaluasi tambahan dan menetapkan syarat tambahan.
+                        </p>
+                    {% else %}
+                        <p class="risk-text high-risk">
+                            🚨 Nasabah memiliki risiko tinggi untuk mengalami default. 
+                            Disarankan untuk menolak atau meminta jaminan tambahan.
+                        </p>
+                    {% endif %}
+                </div>
+            </div>
+
+            <div class="progress-bar-container">
+                <div class="progress-bar">
+                    <div class="progress-fill {{ risk_category.lower() }}" style="width: {{ probability }}%"></div>
+                </div>
+                <div class="progress-labels">
+                    <span>Low (0%)</span>
+                    <span>Medium (50%)</span>
+                    <span>High (100%)</span>
+                </div>
+            </div>
+
+            <div class="action-buttons">
+                <a href="/" class="btn-secondary">
+                    ← Kembali ke Form
+                </a>
+                <button onclick="window.print()" class="btn-secondary">
+                    🖨️ Print Result
+                </button>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>Prediksi menggunakan XGBoost Model | Akurasi model: ~85%</p>
+        </div>
+    </div>
+</body>
+</html>

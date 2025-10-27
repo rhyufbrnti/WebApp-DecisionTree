@@ -1,0 +1,58 @@
+webapp/                          [Root Directory]
+│
+├── app.py                       [Main Flask Application]
+├── requirements.txt              [Python Dependencies]
+├── Procfile                     [Railway Deploy Configuration]
+├── runtime.txt                  [Python Version]
+├── railway.json                 [Railway Config]
+├── README.md                    [Main Documentation]
+├── DEPLOYMENT_GUIDE.md         [Railway Deploy Instructions]
+├── QUICK_START.md              [Quick Start Guide]
+├── .gitignore                  [Git Ignore File]
+│
+├── xgb_credit_risk.json        [XGBoost Model File]
+├── dict_vectorizer.joblib      [DictVectorizer for Feature Transform]
+│
+├── templates/                   [HTML Templates]
+│   ├── index.html              [Main Form Input Page]
+│   ├── result.html             [Prediction Result Page]
+│   └── error.html              [Error Handling Page]
+│
+└── static/                     [Static Assets]
+    └── style.css               [CSS Styling]
+
+================================================================
+
+📊 FITUR APLIKASI:
+========================
+✓ Form Input dengan validasi
+✓ Prediksi menggunakan XGBoost
+✓ Kategori Risiko (Low/Medium/High)
+✓ Visual Risk Indicator
+✓ Responsive Design
+✓ Error Handling
+✓ Health Check Endpoint
+
+📋 FITUR YANG DIDUKUNG:
+========================
+✓ Jalankan lokal (python app.py)
+✓ Deploy ke Railway
+✓ Support production mode
+✓ Modern UI/UX
+✓ Print functionality
+
+🔧 API ENDPOINTS:
+========================
+GET  /           → Form input
+POST /predict    → Prediction endpoint
+GET  /health     → Health check
+
+📦 DEPLOYMENT READY:
+========================
+✓ requirements.txt (dependencies)
+✓ Procfile (Railway runner)
+✓ runtime.txt (Python version)
+✓ railway.json (Railway config)
+✓ All necessary files included
+
+================================================================
